@@ -21,7 +21,11 @@ function sbMsg(e){
   if(m==='name_taken')return tr('هذا الاسم مستعمل. اختر اسماً آخر.','That name is taken. Pick another one.');
   if(m==='name_len')return tr('الاسم من 3 إلى 20 حرفاً.','The name must be 3–20 characters.');
   if(m==='name_chars')return tr('الاسم يحتوي رموزاً غير مسموحة.','The name has characters that are not allowed.');
-  return tr('حدث خطأ غير متوقع. حاول لاحقاً.','Something went wrong. Please try again later.');
+  if(m.indexOf('api key')>=0||m.indexOf('apikey')>=0||m.indexOf('jwt')>=0)return tr('مفتاح Supabase في config.js غير صحيح. انسخ مفتاح anon (يبدأ بـ eyJ) من تبويب Legacy.','The Supabase key in config.js is wrong. Copy the anon key (starts with eyJ) from the Legacy tab.');
+  if(m.indexOf('signup')>=0&&(m.indexOf('disabled')>=0||m.indexOf('not allowed')>=0))return tr('التسجيل معطّل في Supabase. فعّل Email provider و Allow new users to sign up.','Sign-ups are disabled in Supabase. Enable the Email provider and "Allow new users to sign up".');
+  if(m.indexOf('sending')>=0)return tr('تعذّر إرسال رسالة التأكيد من Supabase. عطّل Confirm email ثم أعد المحاولة، أو جرّب بعد ساعة.','Supabase could not send the confirmation email. Disable Confirm email and retry, or try again in an hour.');
+  const det=(e&&(e.msg||e.error_description||e.message||e.error))||'';const st=e&&e.status?e.status+' ':'';
+  return tr('حدث خطأ غير متوقع. حاول لاحقاً.','Something went wrong. Please try again later.')+(det||st?' ['+st+String(det).slice(0,120)+']':'');
 }
 
 async function sbFetch(path,opt){
