@@ -3,7 +3,7 @@
 const SB={
   cfg:window.ALJARY_CONFIG||{},
   get on(){return !!(this.cfg.SUPABASE_URL&&this.cfg.SUPABASE_ANON_KEY)},
-  base(){return String(this.cfg.SUPABASE_URL).replace(/\/+$/,'')}
+  base(){let u=String(this.cfg.SUPABASE_URL).trim();if(!/^https?:\/\//i.test(u))u='https://'+u;const m=u.match(/^https?:\/\/[^\/\s]+/i);return m?m[0]:u.replace(/\/+$/,'')}
 };
 const onl=()=>U&&U.online;
 const signedIn=()=>!!(SB.on&&onl()&&onl().refresh);
